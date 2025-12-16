@@ -148,7 +148,7 @@ It reflects my interest in building **practical, responsible, and interpretable 
 ## 👤 Author
 
 **Swalih Thottakath**
-Senior AI / ML Engineer | Senior Software Engineer
+( Senior AI / ML Engineer | Senior Software Engineer )
 
 ---
 
