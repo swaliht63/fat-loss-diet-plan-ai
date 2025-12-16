@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fat Loss Diet Creator (Kerala Edition)</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="main-header">
+            <h1>Fat Loss <span class="highlight">Diet Creator</span></h1>
+            <p>Smart, simple, and culturally tailored for you.</p>
+        </header>
+
+        <!-- Input Section -->
+        <section id="input-section" class="card fade-in">
+            <h2>Let's get to know you</h2>
+            <form id="diet-form">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="age">Age (years)</label>
+                        <input type="number" id="age" name="age" required min="10" max="100" placeholder="e.g., 28">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender" required>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="height">Height (cm)</label>
+                        <input type="number" id="height" name="height" required min="100" max="250"
+                            placeholder="e.g., 170">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="weight">Weight (kg)</label>
+                        <input type="number" id="weight" name="weight" required min="30" max="200"
+                            placeholder="e.g., 75">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="activity">Activity Level</label>
+                    <select id="activity" name="activity" required>
+                        <option value="1.2">Sedentary (Little or no exercise)</option>
+                        <option value="1.375">Lightly Active (Light exercise 1-3 days/week)</option>
+                        <option value="1.55">Moderately Active (Moderate exercise 3-5 days/week)</option>
+                        <option value="1.725">Very Active (Hard exercise 6-7 days/week)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Diet Preference</label>
+                    <div class="radio-group">
+                        <label class="radio-card">
+                            <input type="radio" name="preference" value="non-veg" checked>
+                            <span>Non-Veg</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="preference" value="veg">
+                            <span>Vegetarian</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Fat Loss Speed</label>
+                    <div class="radio-group">
+                        <label class="radio-card">
+                            <input type="radio" name="speed" value="slow">
+                            <span>Slow & Steady</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="speed" value="moderate" checked>
+                            <span>Moderate</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="speed" value="fast">
+                            <span>Fast Track</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Generate My Plan</button>
+            </form>
+        </section>
+
+        <!-- Loading State -->
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Analyzing body metrics and selecting best meals...</p>
+        </div>
+
+        <!-- Results Section -->
+        <section id="result-section" class="hidden">
+
+            <!-- Summary Card -->
+            <div class="card summary-card fade-in">
+                <h2>Your Daily Targets</h2>
+                <div class="metrics-grid">
+                    <div class="metric">
+                        <span class="metric-val" id="target-calories">--</span>
+                        <span class="metric-label">Calories</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-val" id="target-protein">--</span>
+                        <span class="metric-label">Protein (g)</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-val" id="target-water">--</span>
+                        <span class="metric-label">Water (L)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Explanation -->
+            <div class="ai-insight card fade-in">
+                <h3>💡 Why this plan?</h3>
+                <p id="ai-explanation">...</p>
+            </div>
+
+            <!-- Weekly Plan -->
+            <div id="weekly-plan" class="week-grid">
+                <!-- Day cards will be injected here -->
+            </div>
+
+            <div class="action-area">
+                <button id="regenerate-btn" class="btn-secondary">Generate Again</button>
+            </div>
+
+            <div class="disclaimer">
+                <p>⚠️ <strong>Disclaimer:</strong> This tool provides general dietary guidance and is not a medical
+                    substitute. Please consult a doctor before making drastic changes.</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
